@@ -1,0 +1,40 @@
+{
+    "name": "se7enxweb/exponentialcms-client-php",
+    "version": "0.0.1",
+    "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
+    "keywords": [
+        "openapitools",
+        "openapi-generator",
+        "openapi",
+        "php",
+        "sdk",
+        "rest",
+        "api"
+    ],
+    "homepage": "https://openapi-generator.tech",
+    "license": "MIT OR LGPL-2.1-or-later OR GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Exponential Foundation and 7x",
+            "homepage": "https://github.com/se7enxweb"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "guzzlehttp/guzzle": "^7.3",
+        "guzzlehttp/psr7": "^1.7 || ^2.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^8.0 || ^9.0",
+        "friendsofphp/php-cs-fixer": "^3.5"
+    },
+    "autoload": {
+        "psr-4": { "Exponential\\Client\\" : "lib/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Exponential\\Client\\Test\\" : "test/" }
+    }
+}
