@@ -209,7 +209,7 @@ try {
 ## `listChildren()`
 
 ```php
-listChildren($location_id, $lang, $image_aliases, $limit, $offset, $cursor, $sort, $order, $class, $depth): \Exponential\Client\Model\ContentPage
+listChildren($location_id, $lang, $image_aliases, $limit, $offset, $cursor, $sort, $order, $class, $depth, $if_none_match): \Exponential\Client\Model\ContentPage
 ```
 
 The content below a location.
@@ -241,9 +241,10 @@ $sort = 'sort_example'; // string | What the list is sorted by; default: the sor
 $order = 'order_example'; // string | ASC or DESC (with sort).
 $class = 'class_example'; // string | Comma separated class identifiers: only these.
 $depth = 56; // int | How deep (default 1: the children).
+$if_none_match = 'if_none_match_example'; // string | The ETag of an answer the client has: 304 when it is still current.
 
 try {
-    $result = $apiInstance->listChildren($location_id, $lang, $image_aliases, $limit, $offset, $cursor, $sort, $order, $class, $depth);
+    $result = $apiInstance->listChildren($location_id, $lang, $image_aliases, $limit, $offset, $cursor, $sort, $order, $class, $depth, $if_none_match);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ContentApi->listChildren: ', $e->getMessage(), PHP_EOL;
@@ -264,6 +265,7 @@ try {
 | **order** | **string**| ASC or DESC (with sort). | [optional] |
 | **class** | **string**| Comma separated class identifiers: only these. | [optional] |
 | **depth** | **int**| How deep (default 1: the children). | [optional] |
+| **if_none_match** | **string**| The ETag of an answer the client has: 304 when it is still current. | [optional] |
 
 ### Return type
 
@@ -285,10 +287,12 @@ try {
 ## `resolvePath()`
 
 ```php
-resolvePath($path, $lang, $image_aliases, $if_none_match): \Exponential\Client\Model\Content
+resolvePath($url_alias, $path, $lang, $image_aliases, $if_none_match): \Exponential\Client\Model\Content
 ```
 
 The content at a URL alias of the site (/about/company).
+
+Send urlAlias; path is the same parameter under its old name, deprecated. One of them is required (400 without).
 
 ### Example
 
@@ -307,13 +311,14 @@ $apiInstance = new Exponential\Client\Api\ContentApi(
     new GuzzleHttp\Client(),
     $config
 );
-$path = 'path_example'; // string | The URL alias; / is the root of the siteaccess.
+$url_alias = 'url_alias_example'; // string | The URL alias; / is the root of the siteaccess.
+$path = 'path_example'; // string | Deprecated since 6.0.15, use urlAlias: the URL alias; urlAlias wins when both are sent.
 $lang = 'lang_example'; // string | The translation to read (eng-GB); default: the siteaccess languages in order.
 $image_aliases = 'image_aliases_example'; // string | Comma separated image aliases each image field lists (default rest.ini ImageAliases[]).
 $if_none_match = 'if_none_match_example'; // string | The ETag of an answer the client has: 304 when it is still current.
 
 try {
-    $result = $apiInstance->resolvePath($path, $lang, $image_aliases, $if_none_match);
+    $result = $apiInstance->resolvePath($url_alias, $path, $lang, $image_aliases, $if_none_match);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ContentApi->resolvePath: ', $e->getMessage(), PHP_EOL;
@@ -324,7 +329,8 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **path** | **string**| The URL alias; / is the root of the siteaccess. | |
+| **url_alias** | **string**| The URL alias; / is the root of the siteaccess. | [optional] |
+| **path** | **string**| Deprecated since 6.0.15, use urlAlias: the URL alias; urlAlias wins when both are sent. | [optional] |
 | **lang** | **string**| The translation to read (eng-GB); default: the siteaccess languages in order. | [optional] |
 | **image_aliases** | **string**| Comma separated image aliases each image field lists (default rest.ini ImageAliases[]). | [optional] |
 | **if_none_match** | **string**| The ETag of an answer the client has: 304 when it is still current. | [optional] |
@@ -349,7 +355,7 @@ try {
 ## `search()`
 
 ```php
-search($q, $class, $parent_location_id, $lang, $image_aliases, $limit, $offset, $cursor): \Exponential\Client\Model\ContentPage
+search($q, $class, $parent_location_id, $lang, $image_aliases, $limit, $offset, $cursor, $if_none_match): \Exponential\Client\Model\ContentPage
 ```
 
 Search with the search engine of the site.
@@ -379,9 +385,10 @@ $image_aliases = 'image_aliases_example'; // string | Comma separated image alia
 $limit = 56; // int | Items per page (rest.ini DefaultLimit, at most MaxLimit).
 $offset = 56; // int | Items to skip.
 $cursor = 'cursor_example'; // string | The nextCursor of the page before (instead of offset).
+$if_none_match = 'if_none_match_example'; // string | The ETag of an answer the client has: 304 when it is still current.
 
 try {
-    $result = $apiInstance->search($q, $class, $parent_location_id, $lang, $image_aliases, $limit, $offset, $cursor);
+    $result = $apiInstance->search($q, $class, $parent_location_id, $lang, $image_aliases, $limit, $offset, $cursor, $if_none_match);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ContentApi->search: ', $e->getMessage(), PHP_EOL;
@@ -400,6 +407,7 @@ try {
 | **limit** | **int**| Items per page (rest.ini DefaultLimit, at most MaxLimit). | [optional] |
 | **offset** | **int**| Items to skip. | [optional] |
 | **cursor** | **string**| The nextCursor of the page before (instead of offset). | [optional] |
+| **if_none_match** | **string**| The ETag of an answer the client has: 304 when it is still current. | [optional] |
 
 ### Return type
 
