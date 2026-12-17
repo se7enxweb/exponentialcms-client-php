@@ -1,6 +1,6 @@
 invokerPackage: Exponential\Client
 composerPackageName: se7enxweb/exponentialcms-client-php
-artifactVersion: 0.0.1
+artifactVersion: 0.0.2
 srcBasePath: lib
 gitUserId: se7enxweb
 gitRepoId: exponentialcms-client-php
