@@ -13,7 +13,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 ## `getOpenApiDocument()`
 
 ```php
-getOpenApiDocument(): object
+getOpenApiDocument($if_none_match): object
 ```
 
 This document (also at /api/openapi.json).
@@ -35,9 +35,10 @@ $apiInstance = new Exponential\Client\Api\ContractApi(
     new GuzzleHttp\Client(),
     $config
 );
+$if_none_match = 'if_none_match_example'; // string | The ETag of an answer the client has: 304 when it is still current.
 
 try {
-    $result = $apiInstance->getOpenApiDocument();
+    $result = $apiInstance->getOpenApiDocument($if_none_match);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ContractApi->getOpenApiDocument: ', $e->getMessage(), PHP_EOL;
@@ -46,7 +47,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **if_none_match** | **string**| The ETag of an answer the client has: 304 when it is still current. | [optional] |
 
 ### Return type
 
@@ -68,7 +71,7 @@ This endpoint does not need any parameter.
 ## `getVersion()`
 
 ```php
-getVersion(): \Exponential\Client\Model\Version
+getVersion($if_none_match): \Exponential\Client\Model\Version
 ```
 
 The API version, the kernel version and the schema hashes.
@@ -90,9 +93,10 @@ $apiInstance = new Exponential\Client\Api\ContractApi(
     new GuzzleHttp\Client(),
     $config
 );
+$if_none_match = 'if_none_match_example'; // string | The ETag of an answer the client has: 304 when it is still current.
 
 try {
-    $result = $apiInstance->getVersion();
+    $result = $apiInstance->getVersion($if_none_match);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ContractApi->getVersion: ', $e->getMessage(), PHP_EOL;
@@ -101,7 +105,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **if_none_match** | **string**| The ETag of an answer the client has: 304 when it is still current. | [optional] |
 
 ### Return type
 

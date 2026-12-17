@@ -13,7 +13,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 ## `getClass()`
 
 ```php
-getClass($identifier): \Exponential\Client\Model\ContentClass
+getClass($identifier, $if_none_match): \Exponential\Client\Model\ContentClass
 ```
 
 One content class.
@@ -36,9 +36,10 @@ $apiInstance = new Exponential\Client\Api\ClassesApi(
     $config
 );
 $identifier = 'identifier_example'; // string | The class identifier.
+$if_none_match = 'if_none_match_example'; // string | The ETag of an answer the client has: 304 when it is still current.
 
 try {
-    $result = $apiInstance->getClass($identifier);
+    $result = $apiInstance->getClass($identifier, $if_none_match);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ClassesApi->getClass: ', $e->getMessage(), PHP_EOL;
@@ -50,6 +51,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **identifier** | **string**| The class identifier. | |
+| **if_none_match** | **string**| The ETag of an answer the client has: 304 when it is still current. | [optional] |
 
 ### Return type
 
@@ -71,7 +73,7 @@ try {
 ## `listClasses()`
 
 ```php
-listClasses(): \Exponential\Client\Model\ContentClassList
+listClasses($if_none_match): \Exponential\Client\Model\ContentClassList
 ```
 
 The content classes of the API and their fields.
@@ -93,9 +95,10 @@ $apiInstance = new Exponential\Client\Api\ClassesApi(
     new GuzzleHttp\Client(),
     $config
 );
+$if_none_match = 'if_none_match_example'; // string | The ETag of an answer the client has: 304 when it is still current.
 
 try {
-    $result = $apiInstance->listClasses();
+    $result = $apiInstance->listClasses($if_none_match);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ClassesApi->listClasses: ', $e->getMessage(), PHP_EOL;
@@ -104,7 +107,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **if_none_match** | **string**| The ETag of an answer the client has: 304 when it is still current. | [optional] |
 
 ### Return type
 

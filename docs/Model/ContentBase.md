@@ -20,6 +20,6 @@ Name | Type | Description | Notes
 **url** | **string** | The address on the site, in this siteaccess. |
 **location** | [**\Exponential\Client\Model\Location**](Location.md) |  |
 **href** | **string** | This content in the API. |
-**fields** | **array<string,mixed>** |  |
+**fields** | **object** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

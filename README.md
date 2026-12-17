@@ -1,8 +1,8 @@
 # exponentialcms-client-php
 
 The PHP client of the [Exponential](https://github.com/se7enxweb/exponential) content REST API
-(`/api/content/v1`), generated from the kernel's headless contract: the OpenAPI 3.1 document every installation serves
-at `/api/openapi.json` and the kernel keeps as `share/api/exponential-core.openapi.json` (copied to `schema/`, with
+(`/api/content/v1`), generated from the kernel's extended headless contract: the OpenAPI 3.1 document of every kernel feature set,
+which the kernel keeps as `share/api/exponential-extended.openapi.json` (copied to `schema/`, with
 its source commit and schema hash in `schema/SOURCE.json`).
 
 Nothing here is written by hand except the scripts, the tests and this page: `scripts/generate.sh` runs
@@ -25,9 +25,9 @@ Every answer carries the server's schema hash (`X-Exponential-Schema`); compare 
 
 ## Your own classes
 
-This client covers the kernel's core contract: the operations and value types every installation has. For your
+This client covers the kernel's extended contract: the operations and value types of every kernel feature set. For your
 site's own content classes, generate from its document: `scripts/generate.sh` with
-`schema/exponential-core.openapi.json` replaced by `https://www.example.com/api/openapi.json`.
+`schema/exponential-extended.openapi.json` replaced by `https://www.example.com/api/openapi.json`.
 
 ## Other clients
 
@@ -80,7 +80,7 @@ The same contract, generated for other platforms. The contract itself is describ
 
 ## Versions
 
-The first version is 0.0.1 (`VERSION`). A version is a tag `v<version>` on `main`; a published version is never
+The first version was 0.0.1; the current one is in `VERSION`. A version is a tag `v<version>` on `main`; a published version is never
 changed or replaced.
 
 ## Licensing

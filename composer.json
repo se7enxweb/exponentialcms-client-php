@@ -1,6 +1,6 @@
 {
     "name": "se7enxweb/exponentialcms-client-php",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "description": "The content REST API of an Exponential site, generated from its content classes. Version 1 of the API; the build metadata of info.version is the schema hash.",
     "keywords": [
         "openapitools",

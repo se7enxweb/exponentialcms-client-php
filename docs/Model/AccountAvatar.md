@@ -1,0 +1,13 @@
+# # AccountAvatar
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**url** | **string** |  |
+**width** | **int** |  |
+**height** | **int** |  |
+**mime_type** | **string** |  |
+**alternative_text** | **string** |  |
+
+[[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
