@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Updated: CI tests PHP 8.6 as well (8.1, 8.3, 8.5 and 8.6), and the README states the range, PHP 8.1 to 8.6.
+
 ## 0.0.2
 
 - Updated: The client is generated from the kernel's extended contract `share/api/exponential-extended.openapi.json`

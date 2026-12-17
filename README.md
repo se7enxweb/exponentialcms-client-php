@@ -14,6 +14,8 @@ contract every day, validates it as OpenAPI 3.1, regenerates the client and open
 
 composer require se7enxweb/exponentialcms-client-php
 
+PHP 8.1 to 8.6.
+
 ```php
 $config = Exponential\Client\Configuration::getDefaultConfiguration()->setHost('https://www.example.com/api/content/v1');
 $api = new Exponential\Client\Api\ContractApi(new GuzzleHttp\Client(), $config);
