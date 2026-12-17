@@ -11,6 +11,8 @@
 - Updated: `GET /resolve` takes `urlAlias`; `path` is deprecated and still accepted.
 - Updated: `Content` is one object schema instead of an `allOf`, every cacheable GET takes `If-None-Match`, and eztags
   fields carry `<field>_tags`.
+- Updated: CI tests PHP 8.1, 8.3 and 8.5, the versions `composer.json` allows (`php ^8.1` since 0.0.1); the 7.4 job
+  could never install the package.
 
 ## 0.0.1
 
