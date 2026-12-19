@@ -16,6 +16,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**editorialDraftsDiscard()**](EditorialApi.md#editorialDraftsDiscard) | **POST** /editorial/objects/{objectId}/versions/{version}/discard | Discards a draft the requester may remove. |
 | [**editorialDraftsForm()**](EditorialApi.md#editorialDraftsForm) | **GET** /editorial/objects/{objectId}/versions/{version}/form | What the edit form of a draft of the requester shows (content/edit/edit.tpl): the object, its class, the language, the fields with their datatype and stored value, and the session&#39;s form token. The form posts to content/edit. |
 | [**editorialDraftsPublish()**](EditorialApi.md#editorialDraftsPublish) | **POST** /editorial/objects/{objectId}/versions/{version}/publish | Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply). |
+| [**editorialDraftsUpdate()**](EditorialApi.md#editorialDraftsUpdate) | **PATCH** /editorial/objects/{objectId}/versions/{version} | Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft). |
 | [**editorialEditing()**](EditorialApi.md#editorialEditing) | **GET** /editorial/objects/{objectId}/editing | Who is editing an object: its drafts changed in the last hour, by version, language and author id. |
 | [**editorialInbox()**](EditorialApi.md#editorialInbox) | **GET** /editorial/inbox | The collaboration inbox of the requester: approvals and other items, newest first. |
 | [**editorialLocationAdd()**](EditorialApi.md#editorialLocationAdd) | **POST** /editorial/objects/{objectId}/locations | Places content at one more location (GraphQL addLocation). |
@@ -414,7 +415,7 @@ try {
 ## `editorialDraftsCreate()`
 
 ```php
-editorialDraftsCreate($object_id, $editorial_drafts_create_request): \Exponential\Client\Model\EditorialVersion
+editorialDraftsCreate($object_id, $if_match, $editorial_drafts_create_request): \Exponential\Client\Model\EditorialVersion
 ```
 
 Creates a draft of an object, from the current or a given version, in a language.
@@ -439,10 +440,11 @@ $apiInstance = new Exponential\Client\Api\EditorialApi(
     $config
 );
 $object_id = 56; // int
+$if_match = 'if_match_example'; // string | The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.
 $editorial_drafts_create_request = new \Exponential\Client\Model\EditorialDraftsCreateRequest(); // \Exponential\Client\Model\EditorialDraftsCreateRequest
 
 try {
-    $result = $apiInstance->editorialDraftsCreate($object_id, $editorial_drafts_create_request);
+    $result = $apiInstance->editorialDraftsCreate($object_id, $if_match, $editorial_drafts_create_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling EditorialApi->editorialDraftsCreate: ', $e->getMessage(), PHP_EOL;
@@ -454,6 +456,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **object_id** | **int**|  | |
+| **if_match** | **string**| The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. | [optional] |
 | **editorial_drafts_create_request** | [**\Exponential\Client\Model\EditorialDraftsCreateRequest**](../Model/EditorialDraftsCreateRequest.md)|  | [optional] |
 
 ### Return type
@@ -604,12 +607,12 @@ try {
 ## `editorialDraftsPublish()`
 
 ```php
-editorialDraftsPublish($object_id, $version): \Exponential\Client\Model\EditorialScheduleResult
+editorialDraftsPublish($object_id, $version, $if_match, $editorial_drafts_publish_request): \Exponential\Client\Model\EditorialScheduleResult
 ```
 
 Publishes a draft of the requester through content/publish (its workflows, an approval or a wait-until-date event, apply).
 
-Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
+Optimistic concurrency: with expectedVersion, 409 conflict when another version than that one is published now; with If-Match (the ETag of the draft), 412 conflict when the draft changed since it was read. Nothing is published then. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
 
 ### Example
 
@@ -630,9 +633,11 @@ $apiInstance = new Exponential\Client\Api\EditorialApi(
 );
 $object_id = 56; // int
 $version = 56; // int
+$if_match = 'if_match_example'; // string | The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.
+$editorial_drafts_publish_request = new \Exponential\Client\Model\EditorialDraftsPublishRequest(); // \Exponential\Client\Model\EditorialDraftsPublishRequest
 
 try {
-    $result = $apiInstance->editorialDraftsPublish($object_id, $version);
+    $result = $apiInstance->editorialDraftsPublish($object_id, $version, $if_match, $editorial_drafts_publish_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling EditorialApi->editorialDraftsPublish: ', $e->getMessage(), PHP_EOL;
@@ -645,6 +650,8 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **object_id** | **int**|  | |
 | **version** | **int**|  | |
+| **if_match** | **string**| The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. | [optional] |
+| **editorial_drafts_publish_request** | [**\Exponential\Client\Model\EditorialDraftsPublishRequest**](../Model/EditorialDraftsPublishRequest.md)|  | [optional] |
 
 ### Return type
 
@@ -656,7 +663,73 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `editorialDraftsUpdate()`
+
+```php
+editorialDraftsUpdate($object_id, $version, $editorial_drafts_update_request, $if_match): \Exponential\Client\Model\EditorialVersion
+```
+
+Writes field values into a draft of the requester, the same version (no new one); the fields not given keep their value (GraphQL updateDraft).
+
+The fields take the encoding of editorial.content.create (EditorialField). The rules are content/edit: the author of the draft who may edit the object in the language. With If-Match (the ETag of editorial.version, editorial.drafts.create or an earlier update): 412 conflict when the draft changed since; nothing is written. The answer carries the new ETag. Optional: part of the feature set editorial; a site that has not switched it on (rest.ini [ApiOperationSettings] EnabledSetList[]) answers 404.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: bearer
+$config = Exponential\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Exponential\Client\Api\EditorialApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$object_id = 56; // int
+$version = 56; // int
+$editorial_drafts_update_request = new \Exponential\Client\Model\EditorialDraftsUpdateRequest(); // \Exponential\Client\Model\EditorialDraftsUpdateRequest
+$if_match = 'if_match_example'; // string | The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked.
+
+try {
+    $result = $apiInstance->editorialDraftsUpdate($object_id, $version, $editorial_drafts_update_request, $if_match);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling EditorialApi->editorialDraftsUpdate: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **object_id** | **int**|  | |
+| **version** | **int**|  | |
+| **editorial_drafts_update_request** | [**\Exponential\Client\Model\EditorialDraftsUpdateRequest**](../Model/EditorialDraftsUpdateRequest.md)|  | |
+| **if_match** | **string**| The ETag of what the change is about, as the client read it: 412 conflict when it changed since. Without it the change is not checked. | [optional] |
+
+### Return type
+
+[**\Exponential\Client\Model\EditorialVersion**](../Model/EditorialVersion.md)
+
+### Authorization
+
+[bearer](../../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`, `application/problem+json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
