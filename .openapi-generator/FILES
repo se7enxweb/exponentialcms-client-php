@@ -878,5 +878,3 @@ lib/Model/WorkflowsTriggers.php
 lib/Model/WorkflowsWorkflow.php
 lib/ObjectSerializer.php
 phpunit.xml.dist
-test/Model/EditorialDraftsPublishRequestTest.php
-test/Model/EditorialDraftsUpdateRequestTest.php
