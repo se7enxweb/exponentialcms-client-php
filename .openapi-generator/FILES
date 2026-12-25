@@ -176,6 +176,8 @@ docs/Model/EditorialContentResult.md
 docs/Model/EditorialDiff.md
 docs/Model/EditorialDiffField.md
 docs/Model/EditorialDraftsCreateRequest.md
+docs/Model/EditorialDraftsPublishRequest.md
+docs/Model/EditorialDraftsUpdateRequest.md
 docs/Model/EditorialEditing.md
 docs/Model/EditorialEditingItem.md
 docs/Model/EditorialField.md
@@ -613,6 +615,8 @@ lib/Model/EditorialContentResult.php
 lib/Model/EditorialDiff.php
 lib/Model/EditorialDiffField.php
 lib/Model/EditorialDraftsCreateRequest.php
+lib/Model/EditorialDraftsPublishRequest.php
+lib/Model/EditorialDraftsUpdateRequest.php
 lib/Model/EditorialEditing.php
 lib/Model/EditorialEditingItem.php
 lib/Model/EditorialField.php
