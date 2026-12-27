@@ -337,6 +337,8 @@ docs/Model/Problem.md
 docs/Model/Range.md
 docs/Model/Rating.md
 docs/Model/RichText.md
+docs/Model/RichTextCustomTag.md
+docs/Model/RichTextCustomTagAttribute.md
 docs/Model/RichTextLink.md
 docs/Model/RolesAssignment.md
 docs/Model/RolesAssignments.md
@@ -777,6 +779,8 @@ lib/Model/Problem.php
 lib/Model/Range.php
 lib/Model/Rating.php
 lib/Model/RichText.php
+lib/Model/RichTextCustomTag.php
+lib/Model/RichTextCustomTagAttribute.php
 lib/Model/RichTextLink.php
 lib/Model/RolesAssignment.php
 lib/Model/RolesAssignments.php
